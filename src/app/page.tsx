@@ -3,7 +3,7 @@ import { RegisterForm } from "@/components/register/RegisterForm";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen w-full overflow-x-hidden bg-gray-600">
+    <main className="relative min-h-screen w-full overflow-x-hidden bg-black">
       <Background />
 
       <header className="relative z-10 mt-4 mr-27 ml-27 max-lg:mx-5">
