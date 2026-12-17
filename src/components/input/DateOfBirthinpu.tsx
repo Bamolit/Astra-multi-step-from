@@ -5,11 +5,15 @@ import { format, subYears } from "date-fns";
 import { CalendarCheck } from "lucide-react";
 import { cn } from "cn";
 
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { Calendar } from "@/components/stepper/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/stepper/ui/popover";
+import { Field, FieldDescription, FieldLabel } from "@/components/stepper/ui/field";
 
-export const DateOfBirthinpu = () => {
+type DateOfBirthinpuProps = {
+  showValidationError?: boolean;
+};
+
+export const DateOfBirthinpu = ({ showValidationError = false }: DateOfBirthinpuProps) => {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Date>();
   const maxDate = subYears(new Date(), 13);
@@ -24,8 +28,10 @@ export const DateOfBirthinpu = () => {
         <PopoverTrigger
           id="date-of-birth"
           type="button"
+          aria-invalid={showValidationError && !selected}
           className={cn(
             "relative flex h-11 w-full items-center rounded-md border border-[#CAD5E2] bg-transparent pl-10 pr-3 text-left text-sm outline-none focus-visible:ring-1 focus-visible:ring-[#CAD5E2]/50",
+            showValidationError && !selected && "border-red-400 ring-1 ring-red-400/50",
           )}
         >
           <CalendarCheck className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#45556C]" />

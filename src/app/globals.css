@@ -128,3 +128,10 @@
     @apply font-sans;
   }
 }
+
+@layer components {
+  .register-form[data-show-validation-errors="true"] input:invalid:not([type="hidden"]) {
+    border-color: #f87171;
+    box-shadow: 0 0 0 1px #f87171;
+  }
+}

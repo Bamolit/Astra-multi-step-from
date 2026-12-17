@@ -5,16 +5,21 @@ import { DateOfBirthinpu } from "../input/DateOfBirthinpu";
 
 type LastFormProps = {
   step: FormStep;
+  showValidationErrors: boolean;
 };
-export const LastForm = ({ step }: LastFormProps) => {
+
+export const LastForm = ({ step, showValidationErrors }: LastFormProps) => {
   return (
-    <div>
-      <div className="text-white text-sm mt-3">STEP 3 OF 3</div>
-      <div className="text-white font-semibold text-2xl sm:text-[30px] mt-3">Make yourself at home.</div>
-      <div className="text-white text-sm mt-3">The finishing touches. A little personality goes a long way.</div>
-      <PhoneNumberInput />
-      <DateOfBirthinpu />
-      <ProfileImageInput />
+    <div className="flex flex-col">
+      <div className="mt-2 text-xs font-medium tracking-wide text-[#CAD5E2]">STEP {step} OF 3</div>
+      <div className="mt-1 text-2xl font-semibold text-white sm:text-[28px]">Make yourself at home.</div>
+      <div className="mt-1 text-sm text-[#CAD5E2]">The finishing touches. A little personality goes a long way.</div>
+
+      <div className="mt-4 flex flex-col gap-3">
+        <PhoneNumberInput />
+        <DateOfBirthinpu showValidationError={showValidationErrors} />
+        <ProfileImageInput />
+      </div>
     </div>
   );
 };

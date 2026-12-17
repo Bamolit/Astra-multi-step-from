@@ -5,16 +5,20 @@ import type { FormStep } from "@/components/stepper/Stepper";
 type FirstFormProps = {
   step: FormStep;
 };
+
 export const FirstForm = ({ step }: FirstFormProps) => {
   return (
-    <div>
-      <div className="text-white text-sm mt-2">STEP {step} OF 3</div>
-      <div className="text-white font-semibold text-2xl sm:text-[30px] mt-2">Let's start with you</div>
-      <div className="text-sm text-white mt-2">A few details to make this space your own</div>
-      <NameInPut />
-      <EmailInput />
-      <div className="text-white text-sm mt-5">A little connection starts with the right address.</div>
-      <div className="mt-4"></div>
+    <div className="flex flex-col">
+      <div className="mt-3 text-sm text-white">STEP {step} OF 3</div>
+      <div className="mt-2 text-2xl font-semibold text-white sm:text-[30px]">Let&apos;s start with you</div>
+      <div className="mt-2 text-sm text-white">A few details to make this space your own</div>
+
+      <div className="mt-6 flex flex-col gap-4">
+        <NameInPut />
+        <EmailInput />
+      </div>
+
+      <div className="mt-5 text-sm text-white">A little connection starts with the right address.</div>
     </div>
   );
 };

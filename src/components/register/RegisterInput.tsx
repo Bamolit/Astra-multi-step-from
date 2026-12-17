@@ -5,11 +5,25 @@ import { Success } from "./Success";
 
 type RegisterInputProps = {
   step: 0 | 1 | 2 | 3;
+  showValidationErrors: boolean;
 };
 
-export const RegisterInput = ({ step }: RegisterInputProps) => {
-  if (step === 0) return <FirstForm step={1} />;
-  if (step === 1) return <SecondForm step={2} />;
-  if (step === 2) return <LastForm step={3} />;
-  return <Success />;
+export const RegisterInput = ({ step, showValidationErrors }: RegisterInputProps) => {
+  if (step === 3) return <Success />;
+
+  return (
+    <>
+      <div data-register-step="0" hidden={step !== 0}>
+        <FirstForm step={1} />
+      </div>
+      <div data-register-step="1" hidden={step !== 1}>
+        <SecondForm step={2} />
+      </div>
+      {step === 2 && (
+        <div data-register-step="2">
+          <LastForm step={3} showValidationErrors={showValidationErrors} />
+        </div>
+      )}
+    </>
+  );
 };
